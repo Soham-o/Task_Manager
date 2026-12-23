@@ -1,4 +1,4 @@
-// In script.js
+let taskManager;
 
 document.addEventListener('DOMContentLoaded', () => {
     // --- START: NEW AUTH GUARD ---
@@ -454,7 +454,7 @@ class TaskManager {
     }
 
     signOut() {
-        if (confirm('Are you sure you want to sign out? All data will be cleared.')) {
+        if (confirm('Are you sure you want to sign out? Your tasks stay saved in this browser.')) {
             localStorage.removeItem('currentUser');
             window.location.href = 'auth_page.html'
             this.tasks = [];
@@ -466,7 +466,7 @@ class TaskManager {
 
     loadTasks() {
         try {
-            const saved = localStorage.getItem('tasks');
+            const saved = localStorage.getItem(this.tasksKey);
             return saved ? JSON.parse(saved) : [];
         } catch {
             return [];
@@ -492,8 +492,3 @@ class TaskManager {
     }
 }
 
-// Initialize the task manager when the page loads
-let taskManager;
-document.addEventListener('DOMContentLoaded', () => {
-    taskManager = new TaskManager();
-});

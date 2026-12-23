@@ -1,93 +1,38 @@
-<div align="center">
+# My Tasks
 
-  <h1 style="font-family: 'Courier New', monospace; text-transform: uppercase; letter-spacing: 4px;">
-    M Y _ T A S K S
-  </h1>
+A task manager that runs entirely in the browser: no server, no framework and no build step.
 
-  <p>
-    <em>A privacy-first, zero-latency task manager that lives entirely in your browser.</em>
-  </p>
+![Board view with To do, Doing and Done columns](docs/board.png)
 
-  <p>
-    <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-    <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-    <img src="https://img.shields.io/badge/Storage-Local_Only-lightgrey?style=for-the-badge&logo=database&logoColor=black" />
-  </p>
+## Features
 
-  <br/>
+- **List and board views** of the same tasks (To do, Doing, Done)
+- **Add, edit and delete** tasks with a description and due date
+- **CSV export and import**, so your data is never locked in
+- **Separate task lists per account** in the same browser
 
-  <a href="#-quick-start"><strong>⚡ Quick Start</strong></a>
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="#-features"><strong>✨ Features</strong></a>
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="#-under-the-hood"><strong>🔧 Under the Hood</strong></a>
+## Run it
 
-</div>
-
-<br/>
-
-
-### ✨ Features
-
-We stripped away the bloat. No servers. No cloud syncing lag. Just you and your productivity.
-
-| Feature | Description |
-| :--- | :--- |
-| **🎨 Dual Views** | Switch instantly between a standard **List View** and a Kanban-style **Board View** (Todo / Doing / Done). |
-| **🔐 Local Auth** | A simulated authentication system that keeps user data compartmentalized in `localStorage`. |
-| **💾 Data Sovereignty** | Your data never leaves your device. Export your tasks to **CSV** for backup, or Import them back in seconds. |
-| **⚡ Zero Latency** | Built with Vanilla JS. No frameworks, no loading spinners, no API wait times. |
-
----
-
-### 🔧 Under the Hood
-
-This project is a masterclass in **Vanilla JavaScript** state management.
-
-#### 1. The "Serverless" Database
-Instead of a backend database, we utilize the browser's `localStorage` as a persistent data store.
-* **User Data:** Stored as JSON strings keyed by user email (e.g., `tasks_user@example.com`).
-* **Session Management:** The app checks for a `currentUser` object on load. If missing, it guards the route and redirects to `auth_page.html`.
-
-#### 2. CSV Import/Export Engine
-The application includes a custom parser to handle data portability.
-```javascript
-// From script.js
-escapeCSV(text) {
-    return text.replace(/"/g, '""'); // Handles escaped quotes automatically
-}
+```bash
+git clone https://github.com/Soham-o/Task_Manager.git
+cd Task_Manager
 ```
-Quick Start
-Since this is a client-side only application, deployment is instant.
 
-Clone the Repo
+Open `index.html` in a browser. It sends you to the sign-up page the first time.
 
-Bash
-git clone [https://github.com/yourusername/my-tasks.git]([https://github.com/yourusername/my-tasks.git](https://github.com/Soham-o/Task_Manager.git))
-Launch
-Simply double-click index.html to open it in your browser.
+## How it works
 
-Note: The app will automatically redirect you to auth_page.html if you aren't logged in.
+| File | Role |
+| :--- | :--- |
+| `index.html` | Dashboard markup |
+| `auth_page.html` | Sign-up and login |
+| `script.js` | `TaskManager` class: rendering, editing, storage and CSV |
+| `styles.css` | Layout and styling |
 
-Create an Account
+Each account's tasks are stored as JSON in `localStorage` under `tasks_<email>`. The CSV importer has its own line parser, so commas inside quoted fields are handled.
 
-Use any email/password (Data is stored locally on your machine).
+## Limitations
 
-Start adding tasks!
-
-📂 Project Structure
-
-Plaintext
-.
-├── auth_page.html      # Login & Signup interface
-
-├── index.html          # Main Task Dashboard (List & Board views)
-
-├── script.js           # Core logic (Auth guard, CRUD operations, CSV handling)
-
-└── styles.css          # Custom styling (Protest Guerrilla font, Responsive grid)
-
-<div align="center">
-<sub>Built with Vanilla JS • No Frameworks Required</sub>
-</div>
+- **The login is a demo, not security.** Accounts and passwords are stored unencrypted in `localStorage`. Don't reuse a real password.
+- Tasks live in one browser. Clearing site data deletes them, so export a CSV first.
+- CSV import doesn't support line breaks or escaped quotes inside a field.
